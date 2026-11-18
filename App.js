@@ -76,7 +76,9 @@ export default function App() {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={[styles.header, { paddingHorizontal: isWide ? 32 : 16 }]}>
           <View style={styles.brand}><View style={styles.brandMark}><View style={styles.markLine} /><View style={styles.markDot} /></View><Text style={styles.brandText}>Pathwise</Text></View>
-          {isWide && <View style={styles.nav}><Text style={styles.navActive}>Home</Text><Text style={styles.navText}>Quiz</Text><Text style={styles.navText}>Matches</Text><Text style={styles.navText}>My list</Text></View>}
+          {isWide && <View style={styles.nav}><Text style={styles.navActive}>Home</Text><Pressable onPress={handleQuiz} accessibilityRole="button">
+  <Text style={styles.navText}>Quiz</Text>
+</Pressable><Text style={styles.navText}>Matches</Text><Text style={styles.navText}>My list</Text></View>}
         </View>
 
         <View style={[styles.hero, { maxWidth, flexDirection: isWide ? 'row' : 'column' }]}>
