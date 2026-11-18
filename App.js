@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import DemoQuiz from './DemoQuiz';
 
 const C = {
   navy: '#1B2A6B',
@@ -59,10 +60,15 @@ function PathGraphic() {
 }
 
 export default function App() {
+  const [screen, setScreen] = React.useState('home');
   const { width } = useWindowDimensions();
   const isWide = width >= 800;
   const maxWidth = Math.min(width - (isWide ? 96 : 32), 1180);
-  const handleQuiz = () => console.log('Quiz flow will be connected here.');
+  const handleQuiz = () => setScreen('quiz');
+
+  if (screen === 'quiz') {
+    return <DemoQuiz onClose={() => setScreen('home')} />;
+  }
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -77,26 +83,26 @@ export default function App() {
           <View style={[styles.heroCopy, isWide && { width: '50%', paddingRight: 46 }]}>
             <View style={styles.badge}><Text style={styles.badgeIcon}>♧</Text><Text style={styles.badgeText}>Built for first-year students</Text></View>
             <Text style={styles.headline}>Find the major that{`\n`}fits who you{`\n`}<Text style={styles.headlineOrange}>already are.</Text></Text>
-            <Text style={styles.bodyCopy}>Answer 12 quick questions about what you love. Pathwise matches you with majors, hands you classes worth trying, and gets smarter every time you react to one.</Text>
+            <Text style={styles.bodyCopy}>Try our 3-question demo about what you love. See example major matches and explore how Pathwise could help you find your direction.</Text>
             <View style={styles.ctas}><Button onPress={handleQuiz}>Start the quiz →</Button><Button variant="secondary">Browse majors</Button></View>
-            <View style={styles.perks}><Text>✓  About 4 minutes</Text><Text>✓  No sign-up</Text><Text>✓  Free</Text></View>
+            <View style={styles.perks}><Text>✓  About 1 minute (demo)</Text><Text>✓  No sign-up</Text><Text>✓  Free</Text></View>
           </View>
           <View style={[styles.graphicWrap, isWide && { width: '50%', marginTop: 40 }]}><PathGraphic /></View>
         </View>
 
         <View style={styles.statBand}><View style={[styles.stats, { maxWidth, flexDirection: isWide ? 'row' : 'column' }]}>
-          {[["12", 'questions about you, not your grades'], ['10', 'majors matched to your interests'], ['40', 'classes to try, rate and save'], ['1', 'path that adapts every time you react']].map(([number, label], index) => <View key={label} style={styles.stat}><Text style={[styles.statNumber, index === 3 && { color: '#FFC06A' }]}>{number}</Text><Text style={styles.statLabel}>{label}</Text></View>)}
+          {[["3", 'questions in this prototype'], ['10', 'majors matched to your interests'], ['40', 'classes to try, rate and save'], ['1', 'path that adapts every time you react']].map(([number, label], index) => <View key={label} style={styles.stat}><Text style={[styles.statNumber, index === 3 && { color: '#FFC06A' }]}>{number}</Text><Text style={styles.statLabel}>{label}</Text></View>)}
         </View></View>
 
         <View style={[styles.how, { maxWidth }]}>
-          <Text style={styles.sectionEyebrow}>HOW IT WORKS</Text>
+          <Text style={styles.sectionEyebrow}>THE PATHWISE VISION</Text>
           <Text style={styles.sectionTitle}>From “no idea” to a plan in four steps</Text>
           <View style={[styles.stepGrid, { flexDirection: isWide ? 'row' : 'column' }]}>
             {steps.map(([icon, label, title, body, color]) => <View key={label} style={styles.stepCard}><View style={[styles.stepIcon, { backgroundColor: color }]}><Text style={[styles.stepIconText, color === C.navy && { color: C.teal }]}>{icon}</Text></View><Text style={styles.stepLabel}>{label}</Text><Text style={styles.stepTitle}>{title}</Text><Text style={styles.stepBody}>{body}</Text></View>)}
           </View>
         </View>
 
-        <View style={[styles.bottomCta, { maxWidth, flexDirection: isWide ? 'row' : 'column' }]}><View style={styles.bottomCopy}><Text style={styles.bottomTitle}>Your first year is for exploring.{`\n`}Start with a direction.</Text><Text style={styles.bottomSub}>Twelve questions. Three matches. A class list you'll actually use.</Text></View><Button onPress={handleQuiz}>Start my path →</Button></View>
+        <View style={[styles.bottomCta, { maxWidth, flexDirection: isWide ? 'row' : 'column' }]}><View style={styles.bottomCopy}><Text style={styles.bottomTitle}>Your first year is for exploring.{`\n`}Start with a direction.</Text><Text style={styles.bottomSub}>Three demo questions. Three example matches. Explore what fits.</Text></View><Button onPress={handleQuiz}>Start my path →</Button></View>
         <View style={[styles.footer, { maxWidth }]}><Text style={styles.footerBrand}>Pathwise</Text><Text style={styles.footerText}>A major-exploration tool for first-year students.</Text></View>
       </ScrollView>
     </SafeAreaView>
